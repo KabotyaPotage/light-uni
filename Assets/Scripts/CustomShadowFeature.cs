@@ -31,13 +31,13 @@ public sealed class CustomShadowFeature : ScriptableRendererFeature
             return;
 
         // Update the per-camera light reference, then register the shadow pass with URP.
-        _shadowPass.Setup(visibleLight.light);
+        _shadowPass.Setup(visibleLight.light, settings.shadowMapResolution);
         renderer.EnqueuePass(_shadowPass);
     }
 
     [Serializable]
     private sealed class CustomShadowFeatureSettings
     {
-        [Min(1)] public int shadowMapResolution = 1024;
+        [Range(256, 8192)] public int shadowMapResolution = 1024;
     }
 }

@@ -14,7 +14,7 @@ public sealed class CustomShadowPass : ScriptableRenderPass
     private static readonly int ShadowTextureId = Shader.PropertyToID(ShadowTextureName);
     private static readonly int WorldToShadowId = Shader.PropertyToID("_CustomWorldToShadow");
 
-    private readonly int _resolution;
+    private int _resolution;
     private Light _shadowLight;
 
     private sealed class PassData
@@ -38,6 +38,12 @@ public sealed class CustomShadowPass : ScriptableRenderPass
     public void Setup(Light shadowLight)
     {
         _shadowLight = shadowLight;
+    }
+
+    public void Setup(Light shadowLight, int resolution)
+    {
+        _shadowLight = shadowLight;
+        _resolution = Mathf.Clamp(resolution, 256, 8192);
     }
 
     public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
